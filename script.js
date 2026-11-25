@@ -736,3 +736,95 @@ filterButtons.forEach((button) => {
     });
   });
 });
+/* 3D project tube: builds one card per existing .project-card (image, title, link, category). */
+(() => {
+  const tube = document.getElementById("tube");
+  const ring = document.getElementById("tubeRing");
+  const source = document.querySelectorAll(".project-card");
+  if (!tube || !ring || !source.length) return;
+
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const base = reduce ? 0 : 0.15;
+  const N = source.length,
+    step = 360 / N;
+  let R = 400,
+    ang = 0,
+    vel = base,
+    dragging = false,
+    lastX = 0,
+    moved = 0;
+
+  const cards = Array.from(source).map((p) => {
+    const img = p.querySelector(".project-image img");
+    const link = p.querySelector(".project-launch");
+    const title = p.querySelector("h3");
+    const a = document.createElement("a");
+    a.className = "tube-card";
+    a.href = link ? link.href : "#projects";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.draggable = false;
+    const cat = document.createElement("span");
+    cat.className = "tube-cat";
+    cat.textContent = p.dataset.category || "";
+    const t = document.createElement("strong");
+    t.textContent = title ? title.textContent.trim() : "";
+    if (img) {
+      const im = document.createElement("img");
+      im.src = img.getAttribute("src");
+      im.alt = img.alt || "";
+      im.loading = "lazy";
+      im.draggable = false;
+      a.appendChild(im);
+    }
+    a.append(cat, t);
+    ring.appendChild(a);
+    return a;
+  });
+
+  const size = () => {
+    const w = parseFloat(getComputedStyle(tube).getPropertyValue("--w")) || 200;
+    R = (w / 2 / Math.tan(Math.PI / N)) * 1.2;
+  };
+  size();
+  window.addEventListener("resize", size);
+
+  tube.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    lastX = e.clientX;
+    moved = 0;
+  });
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    moved += Math.abs(dx);
+    ang += dx * 0.35;
+    vel = dx * 0.05;
+  });
+  tube.addEventListener(
+    "click",
+    (e) => {
+      if (moved > 6) e.preventDefault();
+    },
+    true,
+  );
+
+  const tick = () => {
+    if (!dragging) {
+      ang += vel;
+      vel += (base - vel) * 0.02;
+    }
+    ring.style.transform = `translateZ(${-R}px) rotateY(${ang}deg)`;
+    cards.forEach((c, i) => {
+      c.style.transform = `rotateY(${i * step}deg) translateZ(${R}px)`;
+      const d = Math.cos(((i * step + ang) * Math.PI) / 180);
+      c.style.opacity = (0.2 + 0.8 * Math.max(0, (d + 0.3) / 1.3)).toFixed(2);
+    });
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();

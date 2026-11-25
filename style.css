@@ -686,7 +686,7 @@ p {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.profile-core {
+/* .profile-core {
   width: 100%;
   height: 100%;
   display: grid;
@@ -696,8 +696,24 @@ p {
   color: #fff;
   font-size: 1.7rem;
   font-weight: 800;
+} */
+.profile-avatar {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #171717;
 }
 
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
 .designer-center h2 {
   margin: 0 0 0.45rem;
   font-size: 1.7rem;
@@ -1865,4 +1881,97 @@ margin-right: auto;
     display: inline-flex;
     align-items: center;
     gap: 6px;
+}
+.shooting-stars span {
+    position: absolute;
+    width: 70px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(180, 180, 180, 0.6),
+        rgba(255, 255, 255, 0.8)
+    );
+    border-radius: 50%;
+    filter: drop-shadow(0 0 2px rgba(200, 200, 200, 0.4));
+    transform: rotate(-35deg);
+    animation: shootingStar 3s linear infinite;
+    opacity: 0;
+}
+
+/* =================================
+   SUBTLE GRAY SHOOTING STARS
+================================= */
+
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shooting-stars span {
+  position: absolute;
+  top: -10%;
+  left: 10%;
+  width: 100px;
+  height: 1px;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(190, 195, 205, 0.7),
+    transparent
+  );
+  transform: rotate(-35deg);
+  animation: shootingStar 7s linear infinite;
+}
+
+.shooting-stars span:nth-child(1) {
+  top: 12%;
+  left: 75%;
+  animation-delay: 0s;
+}
+
+.shooting-stars span:nth-child(2) {
+  top: 35%;
+  left: 45%;
+  animation-delay: 2.5s;
+}
+
+.shooting-stars span:nth-child(3) {
+  top: 65%;
+  left: 85%;
+  animation-delay: 4s;
+}
+
+.shooting-stars span:nth-child(4) {
+  top: 20%;
+  left: 20%;
+  animation-delay: 5.5s;
+}
+
+.shooting-stars span:nth-child(5) {
+  top: 75%;
+  left: 55%;
+  animation-delay: 7s;
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  5% {
+    opacity: 0.7;
+  }
+  25% {
+    opacity: 0;
+    transform: translate(-350px, 250px) rotate(-35deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-350px, 250px) rotate(-35deg);
+  }
 }
