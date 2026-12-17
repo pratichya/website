@@ -828,3 +828,34 @@ filterButtons.forEach((button) => {
   };
   tick();
 })();
+((type = "application/ld+json"),
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Pratichya Giri",
+    url: "https://www.pratichyagiri.com.np/",
+    jobTitle: "UI/UX Designer and Product Designer",
+    description:
+      "UI/UX and Product Designer based in Pokhara, Nepal, creating user-centered digital experiences for web and mobile.",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Pokhara",
+      addressRegion: "Gandaki",
+      addressCountry: "NP",
+    },
+    sameAs: [
+      "https://www.linkedin.com/in/pratichya-giri/",
+      "https://www.behance.net/pratichya-giri",
+      "https://github.com/pratichya",
+    ],
+    knowsAbout: [
+      "UI/UX Design",
+      "Product Design",
+      "User Experience Design",
+      "User Interface Design",
+      "Figma",
+      "Wireframing",
+      "Prototyping",
+      "Responsive Web Design",
+    ],
+  });
